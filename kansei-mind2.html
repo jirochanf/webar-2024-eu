@@ -1,0 +1,200 @@
+<!--マルチターゲット　かつ　マルチ動画再生　 クリックでリンクも成功　　MindARの利用-->
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+    <!--画像をクリックすることに成功　動画再生-->
+    <script>
+      AFRAME.registerComponent("click1", {
+        init: function () {
+          const video = document.getElementById("video");
+          const arVideo = document.getElementById("arVideo");
+          const thumbnailImg = document.getElementById("thumbnailImg");
+          let is_playing = false;
+          this.el.addEventListener("click", () => {
+            console.log("click1");
+            if (!is_playing) {
+              thumbnailImg.setAttribute("visible", false);
+              arVideo.setAttribute("visible", true);
+              video.play();
+              is_playing = true;
+            } else {
+              video.pause();
+              is_playing = false;
+            }
+          });
+        },
+      });
+    </script>
+    <script>
+      AFRAME.registerComponent("click2", {
+        init: function () {
+          const video2 = document.getElementById("video2");
+          const arVideo2 = document.getElementById("arVideo2");
+          const thumbnailImg2 = document.getElementById("thumbnailImg2");
+          let is_playing = false;
+          this.el.addEventListener("click", () => {
+            console.log("click2");
+            if (!is_playing) {
+              thumbnailImg2.setAttribute("visible", false);
+              arVideo2.setAttribute("visible", true);
+              video2.play();
+              is_playing = true;
+            } else {
+              video2.pause();
+              is_playing = false;
+            }
+          });
+        },
+      });
+    </script>
+    <script>
+      AFRAME.registerComponent("click3", {
+        init: function () {
+          var pic2 = document.querySelector("YouTube");
+          let is_playing = false;
+          this.el.addEventListener("click", () => {
+            console.log("click2");
+            //       alert("clicked_start");
+            location.href = "https://youtu.be/XeZcFc1jD9E?si=T34Z7Hyxt43I9meK";
+            is_playing = false;
+          });
+        },
+      });
+    </script>
+  </head>
+
+  <body>
+    <a-scene
+      mindar-image="imageTargetSrc: https://cdn.glitch.global/a575940f-5bb4-4d84-b1ec-39de683638f7/targets_multi.mind?v=1727994614301;"
+      color-space="sRGB"
+      renderer="colorManagement: true, physicallyCorrectLights"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false"
+    >
+      <a-camera
+        position="0 0 0"
+        look-controls="enabled: false"
+        cursor="fuse: false; rayOrigin: mouse;"
+        raycaster="near: 10; far: 10000; objects: .clickable"
+      ></a-camera>
+
+      <a-assets>
+        <video
+          crossorigin="anonymous"
+          id="video"
+          src="https://cdn.glitch.global/cbf17ad1-1348-4ae7-b9c3-7207634324f5/2024meishi.mp4?v=1703162875641"
+        ></video>
+        <image
+          crossorigin="anonymous"
+          id="thumbnail1"
+          src="https://cdn.glitch.global/a575940f-5bb4-4d84-b1ec-39de683638f7/2024_omote.jpg?v=1728007592172"
+        ></image>
+
+        <video
+          crossorigin="anonymous"
+          id="video2"
+          src="https://cdn.glitch.global/a575940f-5bb4-4d84-b1ec-39de683638f7/video31.mp4?v=1726909418448"
+        ></video>
+        <image
+          crossorigin="anonymous"
+          id="thumbnail2"
+          src="https://cdn.glitch.global/a575940f-5bb4-4d84-b1ec-39de683638f7/2024_ura.jpg?v=1728007603098"
+        ></image>
+        <img
+          crossorigin="anonymous"
+          id="youtube"
+          src="https://cdn.glitch.global/a575940f-5bb4-4d84-b1ec-39de683638f7/youtube.png?v=1727095527442"
+        />
+
+        <a-asset-item
+          id="bearModel"
+          src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.2/examples/image-tracking/assets/band-example/bear/scene.gltf"
+        ></a-asset-item>
+        <a-asset-item
+          id="raccoonModel"
+          src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.2/examples/image-tracking/assets/band-example/raccoon/scene.gltf"
+        ></a-asset-item>
+      </a-assets>
+
+      <!--ターゲット画像1-->
+      <a-entity mindar-image-target="targetIndex: 0">
+        <a-entity visible="true" id="panel1" position="0 0 -0.01">
+          <a-video
+            id="arVideo"
+            src="#video"
+            width="1.8"
+            height="0.9"
+            position="0 0 0"
+            rotation="0 0 0"
+          ></a-video>
+          <a-image
+            click1
+            class="clickable"
+            id="thumbnailImg"
+            src="#thumbnail1"
+            width="1.8"
+            height="0.9"
+            position="0 0 0"
+            rotation="0 0 0"
+          ></a-image>
+          <a-image
+            click3
+            id="YouTube"
+            class="clickable"
+            src="#youtube"
+            position="-0.3 -0.7 -0.01"
+            width="0.4"
+            height="0.3"
+          ></a-image>
+
+          <a-gltf-model
+            rotation="0 0 0 "
+            position="0.25 0.65 0"
+            scale="0.05 0.05 0.05"
+            src="#raccoonModel"
+            animation-mixer
+          ></a-gltf-model>
+        </a-entity>
+      </a-entity>
+
+      <!--ターゲット画像２-->
+      <a-entity mindar-image-target="targetIndex: 1">
+        <a-entity>
+          <a-image
+            click2
+            id="thumbnailImg2"
+            src="#thumbnail2"
+            class="clickable"
+            width="1.8"
+            height="0.9"
+            position="0 0 0"
+            rotation="0 0 0"
+            visible="true"
+          ></a-image>
+        </a-entity>
+
+        <a-video
+          id="arVideo2"
+          src="#video2"
+          width="1.8"
+          height="0.9"
+          position="0 0 0"
+          rotation="0 0 0"
+          visible="false"
+        ></a-video>
+        <a-gltf-model
+          rotation="0 0 0 "
+          position="0.25 0.65 0"
+          scale="0.05 0.05 0.05"
+          src="#bearModel"
+          animation-mixer
+        ></a-gltf-model>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>

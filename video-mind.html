@@ -1,0 +1,74 @@
+<!--画像表示のみ　　video再生できない　　youtubeでの紹介動画 QRコードをマーカとする-->
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.4.1/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.1/dist/mindar-image-aframe.prod.js"></script>
+
+  </head>
+  <body>
+  <a-scene
+      mindar-image="imageTargetSrc:https://cdn.glitch.global/afa3d159-2af9-4ce5-9438-bb1377497e6b/targets3.mind;"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled:false"
+    >
+  <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+       <a-assets>
+<!--video,imageをアセットから引用-->
+        <video
+          id="video"
+          src="https://cdn.glitch.global/cbf17ad1-1348-4ae7-b9c3-7207634324f5/2024meishi.mp4?v=1703162875641"
+        ></video>
+        <image
+          id="thumbnail"
+          src="https://cdn.glitch.global/a575940f-5bb4-4d84-b1ec-39de683638f7/small-las.png?v=1726967266097"
+        ></image>
+      </a-assets>
+<!-- ar-jsでQRコードでパターン化-->
+
+      <a-entity id="mytarget" mytarget mindar-image-target="targetIndex: 0">
+
+        <a-video
+          id="arVideo"
+          src="#video"
+          width="2.4"
+          height="1.2"
+          position="0 0 0"
+          rotation="0 0 0"
+          visible="false"
+        ></a-video>
+        <a-image
+          id="thumbnailImg"
+          src="#thumbnail"
+          width="2.4"
+          height="1.2"
+          position="0 0 0"
+          rotation="0 0 0"
+          visible="true"
+        ></a-image>
+        
+        
+      <a-entity camera cursor="fuse: false; rayOrigin: mouse;"></a-entity>
+   
+      </a-entity> 
+        
+        
+        </a-scene>
+ 
+    <script>
+      window.addEventListener("click", () => {
+        const video = document.getElementById("video");
+        const arVideo = document.getElementById("arVideo");
+        const thumbnailImg = document.getElementById("thumbnailImg");
+        thumbnailImg.setAttribute("visible", false);
+        arVideo.setAttribute("visible", true);
+        video.play();
+      });
+    </script>
+    
+  </body>
+</html>
+
+
+
+

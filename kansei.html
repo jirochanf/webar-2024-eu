@@ -1,0 +1,91 @@
+<!--maker hiro  iPhoneでも動画再生される　youtube　のえる研　　を参考に　画像・動画を表示  オブジェクトのクリックに挑戦-->
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/studio-backend/master/src/modules/marker/tools/gesture-detector.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/studio-backend/master/src/modules/marker/tools/gesture-handler.js"></script>
+    <!--動画再生js -->
+    <script>
+      window.addEventListener("click", () => {
+        const video = document.getElementById("video");
+        const arVideo = document.getElementById("arVideo");
+        const thumbnailImg = document.getElementById("thumbnailImg");
+        thumbnailImg.setAttribute("visible", false);
+        arVideo.setAttribute("visible", true);
+        video.play();
+      });
+    </script>
+  </head>
+
+  <body>
+    <a-scene embedded arjs vr-mode-ui="enabled: false">
+      <a-assets>
+        <video
+          id="video"
+          src="https://cdn.glitch.global/a575940f-5bb4-4d84-b1ec-39de683638f7/2024meishi2.mp4?v=1727092436817"
+        ></video>
+        <image
+          id="thumbnail"
+          src="https://cdn.glitch.global/cbf17ad1-1348-4ae7-b9c3-7207634324f5/2024_ura_start.png?v=1703110115155"
+        ></image>
+        <image
+          id="profile"
+          src="https://cdn.glitch.global/a575940f-5bb4-4d84-b1ec-39de683638f7/kao2.png?v=1727096980148"
+        ></image>
+      </a-assets>
+
+      <a-marker preset="hiro">
+        <!--      <a-marker
+        type="pattern"
+        url="https://cdn.glitch.global/a575940f-5bb4-4d84-b1ec-39de683638f7/pattern-QR_video.patt?v=1727092808284"
+      > -->
+        <a-video
+          id="arVideo"
+          src="#video"
+          width="3.2"
+          height="1.8"
+          position="0 0 0"
+          rotation="-90 0 0"
+          scale="1.5 1.5 .5"
+          visible="false"
+        ></a-video>
+        <a-image
+          id="thumbnailImg"
+          src="#thumbnail"
+          width="3.2"
+          height="1.8"
+          position="0 0 0"
+          rotation="-90 0 0"
+          scale="1.5 1.5 1.5"
+          visible="true"
+        ></a-image>
+        <a-image
+          id="kao"
+          class="clickable"
+          width="1.5"
+          height="1.5"
+          position="-0.5 0.5 -2"
+          rotation="-90 0 0"
+          src="#profile"
+          link="href: https://www.youtube.com/channel/UC262c4cdRkfrllw37mpUKOA/videos; title: Senior Travel;"
+        ></a-image>
+      </a-marker>
+<!--マーカー外に配置-->
+      <a-text
+        id="text1"
+        value="Visit my YouTube Channel!"
+        color="yellow"
+        align="center"
+        width="2"
+        height="1"
+        position="0 0.5 -2.5"
+        link="href: https://www.youtube.com/channel/UC262c4cdRkfrllw37mpUKOA/videos; title: Senior Travel;"
+      ></a-text>
+      <a-entity camera cursor="fuse: false; rayOrigin: mouse;"></a-entity>
+      <!-- cursor: trueにすると時間になったら自動でリンク先に飛ぶ- なぜか飛ばない-->
+      <a-entity cursor="fuse: false; fuseTimeout: 50"> </a-entity>
+    </a-scene>
+  </body>
+</html>

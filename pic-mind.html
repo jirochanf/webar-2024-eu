@@ -1,0 +1,30 @@
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://aframe.io/releases/1.4.1/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.1/dist/mindar-image-aframe.prod.js"></script>
+  </head>
+  <body>
+    <a-scene
+      mindar-image="imageTargetSrc:https://cdn.glitch.global/afa3d159-2af9-4ce5-9438-bb1377497e6b/targets3.mind;"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled:false"
+    >
+  <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+<a-assets>
+  <img id="card" src="https://jirochanf.github.io/card/assets/ura.jpg" />
+</a-assets>
+      <a-entity mindar-image-target="targetIndex: 0">
+        <a-image
+          id="thumbnailImg"
+          src="#card"
+          width="2.6"
+          height="1.2"
+          position="0 0 0"
+          rotation="0 0 0"
+          visible="true"
+        ></a-image>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>
